@@ -1,6 +1,6 @@
 """Sets M (chat) and MT (tool calls) of replies written by the BF16 reference, for KL on model-written tokens.
 
-    python -I scripts/mset.py M-sel|M-test|MT-sel|MT-test  -> data/SET.txt, .ids.npy, .spans.npy, results/mset-SET.md
+    python -I scripts/mset.py M-sel|M-test|MT-sel|MT-test|M-test2|MT-test2  -> data/SET.txt, .ids.npy, .spans.npy, results/mset-SET.md
 
 Registered 22 Dec 2026, before any quant of ours exists. Replies are written at
 2 loops, the count NVIDIA recommends as default. Each set is split by prompt into -sel (even picks, used to choose files)
@@ -14,6 +14,7 @@ the exact stream the model saw and wrote. Temperature 0, seed 0, cap 2,048 token
   prompt, shuffled with seed 4.
 A prompt sharing a 13-gram with calib, S or any TEST set, or holding a special token, is skipped. A sample whose ids do
 not survive decode and re-encode with special-token parsing (what llama-perplexity --parse-special sees) is dropped.
+-test2 (23 Dec): the next prompts in the same order, 6 per M source and 48 for MT, that also share no 13-gram with any earlier set.
 spans.npy rows: [sample_start, reply_start, sample_end) in the concatenated stream. Frozen once written.
 """
 import hashlib
@@ -83,7 +84,7 @@ def toolace() -> list:
 
 
 def main() -> None:
-    name = sys.argv[1] if sys.argv[1:] in (["M-sel"], ["M-test"], ["MT-sel"], ["MT-test"]) else sys.exit(__doc__)
+    name = sys.argv[1] if sys.argv[1:] in (["M-sel"], ["M-test"], ["MT-sel"], ["MT-test"], ["M-test2"], ["MT-test2"]) else sys.exit(__doc__)
     base, part = name.split("-")
     txt = ROOT / f"data/{name}.txt"
     if txt.exists():
@@ -92,6 +93,10 @@ def main() -> None:
     special = set(t.all_special_tokens) | set(t.get_added_vocab())
     avoid = set().union(*(grams((ROOT / "data" / f).read_text(encoding="utf-8")) for f in AVOID))
     pool, per = (perfectblend(), 12) if base == "M" else (toolace(), 48)
+    old, avoid2, new = per, set(), part == "test2"
+    if new:
+        per += 6 if base == "M" else 48
+        avoid2 = set().union(*(grams(f.read_text(encoding="utf-8")) for f in (ROOT / "data").glob("*.txt")))
     picked, count, skipped = [], {}, 0
     for src, (msgs, tools) in pool:
         if count.get(src, 0) == per:
@@ -100,15 +105,20 @@ def main() -> None:
         if any(s in j for s in special) or grams(j) & avoid:
             skipped += 1
             continue
+        if count.get(src, 0) >= old and grams(j) & avoid2:
+            skipped += 1
+            continue
         try:
             s = t.apply_chat_template(msgs, tools=tools, tokenize=False, add_generation_prompt=True,
                                         enable_thinking=base == "M")
         except Exception:  # noqa: BLE001  a schema the template refuses
             skipped += 1
             continue
-        picked.append((src, t.encode(s, add_special_tokens=False)))
+        if not new or count.get(src, 0) >= old:
+            picked.append((src, t.encode(s, add_special_tokens=False)))
         count[src] = count.get(src, 0) + 1
-    picked = picked[0::2] if part == "sel" else picked[1::2]
+    if not new:
+        picked = picked[0::2] if part == "sel" else picked[1::2]
     count = {}
     for src, _ in picked:
         count[src] = count.get(src, 0) + 1

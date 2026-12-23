@@ -7,12 +7,14 @@
 
 Data (pinned, read as data only, scratch/dl/bench): openai/gsm8k rev 740312a (main test, 1,319 items), gorilla-llm/Berkeley-Function-Calling-Leaderboard rev 61fc060 (BFCL_v3_simple, 400 items, and
 its possible answers), JSONSchemaBench Github_medium (60 valid schemas under 4,000 characters, numpy default_rng(4)
-draw). --n takes the first N items.
+draw). --n takes the first N items. bfclm and bfclp are BFCL_v3_multiple (2-4 functions offered, one call expected) and BFCL_v3_parallel
+(2-8 calls expected), 100 items each, drawn once with default_rng(23) and frozen in data/bfcl-pick.json.
 Settings: chat template via --jinja, thinking per request (chat_template_kwargs enable_thinking), temperature 0,
 seed 0, max tokens 1,024 (gsm8k) or 512 (bfcl) with thinking off, 4,096 with it on.
 Grading:
 - gsm8k: the number after the last "Answer:", else the last number in the reply, equals the reference (as a float).
 - json: the reply (code fences stripped) parses as one JSON value that validates under the schema (jsonschema).
+- bfclp: as many calls as expected, and each expected call matched by a different one, in any order. bfclm as bfcl.
 - bfcl: a simplified version of BFCL's AST check: exactly one tool call; its name is the expected function; every
   argument it passes is expected and its value is among the allowed values (numbers compared as floats, strings
   trimmed and case-folded, lists element-wise); every expected argument it omits allows "" (optional). Not the
@@ -40,10 +42,12 @@ def load(task):
         rows = pq.read_table(D / "gsm8k/main/test-00000-of-00001.parquet").to_pylist()
         return [{"id": i, "q": r["question"], "gold": r["answer"].split("####")[-1].strip().replace(",", "")}
                 for i, r in enumerate(rows)]
-    if task == "bfcl":
-        B = D / "Berkeley-Function-Calling-Leaderboard"
-        gt = {json.loads(x)["id"]: json.loads(x)["ground_truth"] for x in open(B / "possible_answer/BFCL_v3_simple.json")}
-        return [json.loads(x) | {"gt": gt[json.loads(x)["id"]]} for x in open(B / "BFCL_v3_simple.json")]
+    if task.startswith("bfcl"):
+        B, k = D / "Berkeley-Function-Calling-Leaderboard", {"bfcl": "simple", "bfclm": "multiple", "bfclp": "parallel"}[task]
+        gt = {json.loads(x)["id"]: json.loads(x)["ground_truth"] for x in open(B / f"possible_answer/BFCL_v3_{k}.json")}
+        rows = [json.loads(x) | {"gt": gt[json.loads(x)["id"]]} for x in open(B / f"BFCL_v3_{k}.json")]
+        pick = None if k == "simple" else set(json.load(open(ROOT / "data/bfcl-pick.json"))[k])
+        return [x for x in rows if pick is None or x["id"] in pick]
     if task == "json":
         import jsonschema
         import numpy as np
@@ -94,6 +98,8 @@ def request(task, item, think, maxtok):
         msgs = item["question"][0]
         extra = {"tools": [{"type": "function", "function": {**f, "parameters": schema(f["parameters"])}}
                            for f in item["function"]]}
+        if task == "bfclp":
+            extra["parallel_tool_calls"] = True
     return {"messages": msgs, "temperature": 0, "seed": 0, "max_tokens": maxtok,
             "chat_template_kwargs": {"enable_thinking": think}, **extra}
 
@@ -138,11 +144,18 @@ def grade(task, item, msg):
             return True
         except Exception:  # noqa: BLE001  unparsable or invalid
             return False
-    calls = msg.get("tool_calls") or []
-    if len(calls) != 1:
+    calls, gt = msg.get("tool_calls") or [], item["gt"]
+    if len(calls) != len(gt):
         return False
-    fn = calls[0]["function"]
-    (name, allowed), = item["gt"][0].items()
+    fits = [[call_ok(c["function"], g) for g in gt] for c in calls]
+
+    def match(c, free):  # every call gets its own expected call
+        return c == len(calls) or any(fits[c][g] and match(c + 1, free - {g}) for g in free)
+    return match(0, frozenset(range(len(gt))))
+
+
+def call_ok(fn, want):
+    (name, allowed), = want.items()
     if fn["name"] != name:
         return False
     try:
