@@ -1,0 +1,10 @@
+--- a/tools/imatrix/imatrix.cpp
++++ b/tools/imatrix/imatrix.cpp
+@@ -616,6 +616,7 @@
+ 
+     const struct ggml_tensor * src0 = t->src[0];
+     const struct ggml_tensor * src1 = t->src[1];
++    if (!src0) { return false; } // ops without inputs (Dory's ggml_arange) have no weight name to read
+     std::string wname = filter_tensor_name(src0->name);
+ 
+     const int32_t chunk_size = m_params.n_ctx / m_params.n_parallel;

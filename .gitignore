@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+.secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local data, models and build output
+.DS_Store
+*.log
+*.gguf
+*.safetensors
+*.part
+data/
+models/
+vendor/
+logs/
+scratch/

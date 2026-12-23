@@ -1,0 +1,236 @@
+[
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1153
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1298
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 589
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 241
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 776
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 779
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1071
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 632
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 557
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 427
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 445
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 554
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 557
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 673
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 646
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 872
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1614
+},
+{
+"loop": true,
+"empty": false,
+"capped": false,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 646
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1039
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1806
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1964
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1614
+}
+]

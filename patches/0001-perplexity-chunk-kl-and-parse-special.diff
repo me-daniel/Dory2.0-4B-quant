@@ -1,0 +1,53 @@
+diff --git a/common/arg.cpp b/common/arg.cpp
+index 7b9db4263..5a3864cb4 100644
+--- a/common/arg.cpp
++++ b/common/arg.cpp
+@@ -3233,7 +3233,7 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
+         [](common_params & params) {
+             params.parse_special = true;
+         }
+-    ).set_examples({LLAMA_EXAMPLE_IMATRIX}));
++    ).set_examples({LLAMA_EXAMPLE_IMATRIX, LLAMA_EXAMPLE_PERPLEXITY}));
+     add_opt(common_arg(
+         {"--ids"},
+         string_format("only print the token IDs, in a Python-parseable list form like [1, 2, 3] (default: %s)", params.tokenize_ids ? "true" : "false"),
+diff --git a/tools/perplexity/perplexity.cpp b/tools/perplexity/perplexity.cpp
+index 079c1625f..75d7d9cd0 100644
+--- a/tools/perplexity/perplexity.cpp
++++ b/tools/perplexity/perplexity.cpp
+@@ -307,7 +307,7 @@ static results_perplexity perplexity_v2(llama_context * ctx, const common_params
+ 
+     LOG_INF("%s: tokenizing the input ..\n", __func__);
+ 
+-    std::vector<llama_token> tokens = common_tokenize(ctx, params.prompt, true);
++    std::vector<llama_token> tokens = common_tokenize(ctx, params.prompt, true, params.parse_special);
+ 
+     const int n_ctx = llama_n_ctx(ctx);
+ 
+@@ -470,7 +470,7 @@ static results_perplexity perplexity(llama_context * ctx, const common_params &
+     auto tim1 = std::chrono::high_resolution_clock::now();
+     LOG_INF("%s: tokenizing the input ..\n", __func__);
+ 
+-    std::vector<llama_token> tokens = common_tokenize(ctx, params.prompt, true);
++    std::vector<llama_token> tokens = common_tokenize(ctx, params.prompt, true, params.parse_special);
+ 
+     auto tim2 = std::chrono::high_resolution_clock::now();
+     LOG_INF("%s: tokenization took %g ms\n",__func__,1e-3*std::chrono::duration_cast<std::chrono::microseconds>(tim2-tim1).count());
+@@ -1854,6 +1854,17 @@ static void kl_divergence(llama_context * ctx, const common_params & params) {
+                     workers, log_probs_uint16, kld, kld_ptr, p_diff_ptr);
+             p_diff_ptr += n_ctx - 1 - first;
+             kld_ptr    += n_ctx - 1 - first;
++            {
++                // exact per-chunk mean KL for paired comparisons (the table below prints running means only)
++                double s = 0.0;
++                for (int j = 1; j <= n_ctx - 1 - first; ++j) { s += kld_ptr[-j]; }
++                LOG("chunk_kld %d %.9f\n", i + seq + 1, s / (n_ctx - 1 - first));
++                if (const char * dp = getenv("LLAMA_KLD_DUMP")) {  // per-token KL, float32, appended chunk by chunk
++                    FILE * f = fopen(dp, "ab");
++                    fwrite(kld_ptr - (n_ctx - 1 - first), sizeof(float), n_ctx - 1 - first, f);
++                    fclose(f);
++                }
++            }
+ 
+             LOG("%4d", i + seq + 1);
+ 

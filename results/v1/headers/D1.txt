@@ -1,0 +1,848 @@
+GGUF v3, arch dory2, 774 tensors, 53 kv, general.file_type 7
+  dory2.block_count = 52
+  dory2.context_length = 262144
+  dory2.embedding_length = 3072
+  dory2.feed_forward_length = 12288
+  dory2.attention.head_count = 24
+  dory2.attention.head_count_kv = 8
+  dory2.attention.layer_norm_rms_epsilon = 9.999999747378752e-06
+  dory2.attention.key_length = 128
+  dory2.attention.value_length = 128
+  dory2.input_layer_count = 14
+  dory2.recurrent_layer_count = 24
+  dory2.output_layer_count = 14
+  dory2.num_loops = 4
+  dory2.layer_pattern = M-M-M*-M-M-M*-M-M-M*-M-M-M*-M-M-M*-M-M-M-M*-M-M-M-M-
+  dory2.recurrent_kv_cache_mode = per_loop
+  dory2.loop_conditioning.hidden_size = 256
+  dory2.loop_conditioning.max_loops = 4
+  dory2.loop_adapter_rank = 256
+  dory2.loop_input_mixing = True
+  dory2.ssm.conv_kernel = 4
+  dory2.ssm.inner_size = 3072
+  dory2.ssm.state_size = 64
+  dory2.ssm.time_step_rank = 96
+  dory2.ssm.group_count = 8
+  dory2.ssm.householder_count = 3
+tensor bytes 2,680,398,080 (2.680 GB)
+   0.597 GB    23 x  Q5_K     ffn_up.weight
+   0.366 GB    23 x  Q4_K     attn_v.weight
+   0.277 GB     1 x  Q5_K     output.weight
+   0.276 GB    13 x  Q4_K     ffn_down.weight
+   0.260 GB    10 x  Q5_K     ffn_down.weight
+   0.226 GB     1 x  Q4_K     token_embd.weight
+   0.149 GB    23 x  Q5_K     attn_gate.weight
+   0.149 GB    23 x  Q5_K     ssm_out.weight
+   0.064 GB    29 x  Q5_K     attn_q.weight
+   0.049 GB    17 x  Q5_K     attn_k.weight
+   0.046 GB     6 x  Q6_K     attn_output.weight
+   0.032 GB    12 x  Q4_K     attn_k.weight
+   0.025 GB    38 x  Q6_K     loop_adapter_down.weight
+   0.025 GB    38 x  Q6_K     loop_adapter_up.weight
+   0.025 GB    38 x  Q6_K     loop_beta.weight
+   0.025 GB    38 x  Q6_K     loop_gamma.weight
+   0.025 GB    38 x  Q6_K     loop_gate.weight
+   0.022 GB    23 x  Q8_0     ssm_beta.weight
+   0.015 GB     6 x  Q6_K     attn_v.weight
+   0.010 GB     1 x  Q8_0     state_update.weight
+   0.007 GB    23 x  Q8_0     ssm_alpha.weight
+   0.004 GB    23 x  F32      ssm_conv1d.weight
+   0.002 GB    38 x  Q6_K     loop_adapter_gate.weight
+   0.001 GB     1 x  Q8_0     loop_entry_beta.weight
+   0.001 GB     1 x  Q8_0     loop_entry_gamma.weight
+   0.001 GB     1 x  Q8_0     loop_exit_gate.weight
+   0.001 GB     1 x  Q8_0     loop_input_mix.weight
+   0.001 GB    52 x  F32      attn_norm.weight
+   0.000 GB    38 x  F32      loop_beta.bias
+   0.000 GB    38 x  F32      loop_gamma.bias
+   0.000 GB    38 x  F32      loop_gate.bias
+   0.000 GB    23 x  F32      ssm_norm.weight
+   0.000 GB     1 x  Q8_0     loop_cond_up.weight
+   0.000 GB     1 x  Q8_0     loop_cond_down.weight
+   0.000 GB    38 x  F32      loop_adapter_gate.bias
+   0.000 GB     1 x  F32      loop_entry_beta.bias
+   0.000 GB     1 x  F32      loop_entry_gamma.bias
+   0.000 GB     1 x  F32      loop_entry_norm.weight
+   0.000 GB     1 x  F32      loop_exit_gate.bias
+   0.000 GB     1 x  F32      loop_input_mix.bias
+   0.000 GB     1 x  F32      output_norm.weight
+   0.000 GB     1 x  F32      state_alpha.weight
+   0.000 GB     1 x  F32      state_update.bias
+   0.000 GB    23 x  F32      ssm_a
+   0.000 GB    23 x  F32      ssm_dt.bias
+   0.000 GB     1 x  F32      loop_cond_down.bias
+   0.000 GB     1 x  F32      loop_cond_up.bias
+  loop_cond_down.bias                              F32      [256] 1,024
+  loop_cond_down.weight                            Q8_0     [256, 256] 69,632
+  loop_cond_up.bias                                F32      [256] 1,024
+  loop_cond_up.weight                              Q8_0     [512, 256] 139,264
+  loop_entry_beta.bias                             F32      [3072] 12,288
+  loop_entry_beta.weight                           Q8_0     [256, 3072] 835,584
+  loop_entry_gamma.bias                            F32      [3072] 12,288
+  loop_entry_gamma.weight                          Q8_0     [256, 3072] 835,584
+  loop_entry_norm.weight                           F32      [3072] 12,288
+  loop_exit_gate.bias                              F32      [3072] 12,288
+  loop_exit_gate.weight                            Q8_0     [256, 3072] 835,584
+  loop_input_mix.bias                              F32      [3072] 12,288
+  loop_input_mix.weight                            Q8_0     [256, 3072] 835,584
+  output.weight                                    Q5_K     [3072, 131072] 276,824,064
+  output_norm.weight                               F32      [3072] 12,288
+  state_alpha.weight                               F32      [3072] 12,288
+  state_update.bias                                F32      [3072] 12,288
+  state_update.weight                              Q8_0     [3072, 3072] 10,027,008
+  token_embd.weight                                Q4_K     [3072, 131072] 226,492,416
+  blk.0.attn_gate.weight                           Q5_K     [3072, 3072] 6,488,064
+  blk.0.attn_k.weight                              Q4_K     [3072, 1536] 2,654,208
+  blk.0.attn_norm.weight                           F32      [3072] 12,288
+  blk.0.attn_q.weight                              Q5_K     [3072, 512] 1,081,344
+  blk.0.attn_v.weight                              Q4_K     [3072, 9216] 15,925,248
+  blk.0.ssm_a                                      F32      [96] 384
+  blk.0.ssm_alpha.weight                           Q8_0     [3072, 96] 313,344
+  blk.0.ssm_beta.weight                            Q8_0     [3072, 288] 940,032
+  blk.0.ssm_conv1d.weight                          F32      [4, 11264] 180,224
+  blk.0.ssm_dt.bias                                F32      [96] 384
+  blk.0.ssm_norm.weight                            F32      [3072] 12,288
+  blk.0.ssm_out.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.1.attn_norm.weight                           F32      [3072] 12,288
+  blk.1.ffn_down.weight                            Q4_K     [12288, 3072] 21,233,664
+  blk.1.ffn_up.weight                              Q5_K     [3072, 12288] 25,952,256
+  blk.2.attn_gate.weight                           Q5_K     [3072, 3072] 6,488,064
+  blk.2.attn_k.weight                              Q4_K     [3072, 1536] 2,654,208
+  blk.2.attn_norm.weight                           F32      [3072] 12,288
+  blk.2.attn_q.weight                              Q5_K     [3072, 512] 1,081,344
+  blk.2.attn_v.weight                              Q4_K     [3072, 9216] 15,925,248
+  blk.2.ssm_a                                      F32      [96] 384
+  blk.2.ssm_alpha.weight                           Q8_0     [3072, 96] 313,344
+  blk.2.ssm_beta.weight                            Q8_0     [3072, 288] 940,032
+  blk.2.ssm_conv1d.weight                          F32      [4, 11264] 180,224
+  blk.2.ssm_dt.bias                                F32      [96] 384
+  blk.2.ssm_norm.weight                            F32      [3072] 12,288
+  blk.2.ssm_out.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.3.attn_norm.weight                           F32      [3072] 12,288
+  blk.3.ffn_down.weight                            Q4_K     [12288, 3072] 21,233,664
+  blk.3.ffn_up.weight                              Q5_K     [3072, 12288] 25,952,256
+  blk.4.attn_gate.weight                           Q5_K     [3072, 3072] 6,488,064
+  blk.4.attn_k.weight                              Q4_K     [3072, 1536] 2,654,208
+  blk.4.attn_norm.weight                           F32      [3072] 12,288
+  blk.4.attn_q.weight                              Q5_K     [3072, 512] 1,081,344
+  blk.4.attn_v.weight                              Q4_K     [3072, 9216] 15,925,248
+  blk.4.ssm_a                                      F32      [96] 384
+  blk.4.ssm_alpha.weight                           Q8_0     [3072, 96] 313,344
+  blk.4.ssm_beta.weight                            Q8_0     [3072, 288] 940,032
+  blk.4.ssm_conv1d.weight                          F32      [4, 11264] 180,224
+  blk.4.ssm_dt.bias                                F32      [96] 384
+  blk.4.ssm_norm.weight                            F32      [3072] 12,288
+  blk.4.ssm_out.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.5.attn_k.weight                              Q5_K     [3072, 1024] 2,162,688
+  blk.5.attn_norm.weight                           F32      [3072] 12,288
+  blk.5.attn_output.weight                         Q6_K     [3072, 3072] 7,741,440
+  blk.5.attn_q.weight                              Q5_K     [3072, 3072] 6,488,064
+  blk.5.attn_v.weight                              Q6_K     [3072, 1024] 2,580,480
+  blk.6.attn_norm.weight                           F32      [3072] 12,288
+  blk.6.ffn_down.weight                            Q4_K     [12288, 3072] 21,233,664
+  blk.6.ffn_up.weight                              Q5_K     [3072, 12288] 25,952,256
+  blk.7.attn_gate.weight                           Q5_K     [3072, 3072] 6,488,064
+  blk.7.attn_k.weight                              Q4_K     [3072, 1536] 2,654,208
+  blk.7.attn_norm.weight                           F32      [3072] 12,288
+  blk.7.attn_q.weight                              Q5_K     [3072, 512] 1,081,344
+  blk.7.attn_v.weight                              Q4_K     [3072, 9216] 15,925,248
+  blk.7.ssm_a                                      F32      [96] 384
+  blk.7.ssm_alpha.weight                           Q8_0     [3072, 96] 313,344
+  blk.7.ssm_beta.weight                            Q8_0     [3072, 288] 940,032
+  blk.7.ssm_conv1d.weight                          F32      [4, 11264] 180,224
+  blk.7.ssm_dt.bias                                F32      [96] 384
+  blk.7.ssm_norm.weight                            F32      [3072] 12,288
+  blk.7.ssm_out.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.8.attn_norm.weight                           F32      [3072] 12,288
+  blk.8.ffn_down.weight                            Q4_K     [12288, 3072] 21,233,664
+  blk.8.ffn_up.weight                              Q5_K     [3072, 12288] 25,952,256
+  blk.9.attn_gate.weight                           Q5_K     [3072, 3072] 6,488,064
+  blk.9.attn_k.weight                              Q4_K     [3072, 1536] 2,654,208
+  blk.9.attn_norm.weight                           F32      [3072] 12,288
+  blk.9.attn_q.weight                              Q5_K     [3072, 512] 1,081,344
+  blk.9.attn_v.weight                              Q4_K     [3072, 9216] 15,925,248
+  blk.9.ssm_a                                      F32      [96] 384
+  blk.9.ssm_alpha.weight                           Q8_0     [3072, 96] 313,344
+  blk.9.ssm_beta.weight                            Q8_0     [3072, 288] 940,032
+  blk.9.ssm_conv1d.weight                          F32      [4, 11264] 180,224
+  blk.9.ssm_dt.bias                                F32      [96] 384
+  blk.9.ssm_norm.weight                            F32      [3072] 12,288
+  blk.9.ssm_out.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.10.attn_norm.weight                          F32      [3072] 12,288
+  blk.10.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.10.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.11.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.11.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.11.attn_norm.weight                          F32      [3072] 12,288
+  blk.11.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.11.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.11.ssm_a                                     F32      [96] 384
+  blk.11.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.11.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.11.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.11.ssm_dt.bias                               F32      [96] 384
+  blk.11.ssm_norm.weight                           F32      [3072] 12,288
+  blk.11.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.12.attn_k.weight                             Q5_K     [3072, 1024] 2,162,688
+  blk.12.attn_norm.weight                          F32      [3072] 12,288
+  blk.12.attn_output.weight                        Q6_K     [3072, 3072] 7,741,440
+  blk.12.attn_q.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.12.attn_v.weight                             Q6_K     [3072, 1024] 2,580,480
+  blk.13.attn_norm.weight                          F32      [3072] 12,288
+  blk.13.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.13.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.14.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.14.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.14.attn_norm.weight                          F32      [3072] 12,288
+  blk.14.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.14.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.14.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.14.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.14.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.14.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.14.loop_beta.bias                            F32      [3072] 12,288
+  blk.14.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.14.loop_gamma.bias                           F32      [3072] 12,288
+  blk.14.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.14.loop_gate.bias                            F32      [3072] 12,288
+  blk.14.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.14.ssm_a                                     F32      [96] 384
+  blk.14.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.14.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.14.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.14.ssm_dt.bias                               F32      [96] 384
+  blk.14.ssm_norm.weight                           F32      [3072] 12,288
+  blk.14.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.15.attn_norm.weight                          F32      [3072] 12,288
+  blk.15.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.15.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.15.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.15.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.15.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.15.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.15.loop_beta.bias                            F32      [3072] 12,288
+  blk.15.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.15.loop_gamma.bias                           F32      [3072] 12,288
+  blk.15.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.15.loop_gate.bias                            F32      [3072] 12,288
+  blk.15.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.16.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.16.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.16.attn_norm.weight                          F32      [3072] 12,288
+  blk.16.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.16.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.16.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.16.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.16.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.16.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.16.loop_beta.bias                            F32      [3072] 12,288
+  blk.16.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.16.loop_gamma.bias                           F32      [3072] 12,288
+  blk.16.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.16.loop_gate.bias                            F32      [3072] 12,288
+  blk.16.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.16.ssm_a                                     F32      [96] 384
+  blk.16.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.16.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.16.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.16.ssm_dt.bias                               F32      [96] 384
+  blk.16.ssm_norm.weight                           F32      [3072] 12,288
+  blk.16.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.17.attn_norm.weight                          F32      [3072] 12,288
+  blk.17.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.17.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.17.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.17.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.17.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.17.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.17.loop_beta.bias                            F32      [3072] 12,288
+  blk.17.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.17.loop_gamma.bias                           F32      [3072] 12,288
+  blk.17.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.17.loop_gate.bias                            F32      [3072] 12,288
+  blk.17.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.18.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.18.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.18.attn_norm.weight                          F32      [3072] 12,288
+  blk.18.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.18.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.18.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.18.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.18.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.18.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.18.loop_beta.bias                            F32      [3072] 12,288
+  blk.18.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.18.loop_gamma.bias                           F32      [3072] 12,288
+  blk.18.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.18.loop_gate.bias                            F32      [3072] 12,288
+  blk.18.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.18.ssm_a                                     F32      [96] 384
+  blk.18.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.18.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.18.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.18.ssm_dt.bias                               F32      [96] 384
+  blk.18.ssm_norm.weight                           F32      [3072] 12,288
+  blk.18.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.19.attn_k.weight                             Q5_K     [3072, 1024] 2,162,688
+  blk.19.attn_norm.weight                          F32      [3072] 12,288
+  blk.19.attn_output.weight                        Q6_K     [3072, 3072] 7,741,440
+  blk.19.attn_q.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.19.attn_v.weight                             Q6_K     [3072, 1024] 2,580,480
+  blk.19.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.19.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.19.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.19.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.19.loop_beta.bias                            F32      [3072] 12,288
+  blk.19.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.19.loop_gamma.bias                           F32      [3072] 12,288
+  blk.19.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.19.loop_gate.bias                            F32      [3072] 12,288
+  blk.19.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.20.attn_norm.weight                          F32      [3072] 12,288
+  blk.20.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.20.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.20.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.20.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.20.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.20.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.20.loop_beta.bias                            F32      [3072] 12,288
+  blk.20.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.20.loop_gamma.bias                           F32      [3072] 12,288
+  blk.20.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.20.loop_gate.bias                            F32      [3072] 12,288
+  blk.20.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.21.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.21.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.21.attn_norm.weight                          F32      [3072] 12,288
+  blk.21.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.21.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.21.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.21.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.21.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.21.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.21.loop_beta.bias                            F32      [3072] 12,288
+  blk.21.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.21.loop_gamma.bias                           F32      [3072] 12,288
+  blk.21.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.21.loop_gate.bias                            F32      [3072] 12,288
+  blk.21.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.21.ssm_a                                     F32      [96] 384
+  blk.21.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.21.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.21.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.21.ssm_dt.bias                               F32      [96] 384
+  blk.21.ssm_norm.weight                           F32      [3072] 12,288
+  blk.21.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.22.attn_norm.weight                          F32      [3072] 12,288
+  blk.22.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.22.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.22.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.22.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.22.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.22.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.22.loop_beta.bias                            F32      [3072] 12,288
+  blk.22.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.22.loop_gamma.bias                           F32      [3072] 12,288
+  blk.22.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.22.loop_gate.bias                            F32      [3072] 12,288
+  blk.22.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.23.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.23.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.23.attn_norm.weight                          F32      [3072] 12,288
+  blk.23.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.23.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.23.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.23.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.23.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.23.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.23.loop_beta.bias                            F32      [3072] 12,288
+  blk.23.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.23.loop_gamma.bias                           F32      [3072] 12,288
+  blk.23.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.23.loop_gate.bias                            F32      [3072] 12,288
+  blk.23.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.23.ssm_a                                     F32      [96] 384
+  blk.23.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.23.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.23.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.23.ssm_dt.bias                               F32      [96] 384
+  blk.23.ssm_norm.weight                           F32      [3072] 12,288
+  blk.23.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.24.attn_norm.weight                          F32      [3072] 12,288
+  blk.24.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.24.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.24.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.24.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.24.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.24.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.24.loop_beta.bias                            F32      [3072] 12,288
+  blk.24.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.24.loop_gamma.bias                           F32      [3072] 12,288
+  blk.24.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.24.loop_gate.bias                            F32      [3072] 12,288
+  blk.24.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.25.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.25.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.25.attn_norm.weight                          F32      [3072] 12,288
+  blk.25.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.25.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.25.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.25.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.25.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.25.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.25.loop_beta.bias                            F32      [3072] 12,288
+  blk.25.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.25.loop_gamma.bias                           F32      [3072] 12,288
+  blk.25.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.25.loop_gate.bias                            F32      [3072] 12,288
+  blk.25.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.25.ssm_a                                     F32      [96] 384
+  blk.25.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.25.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.25.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.25.ssm_dt.bias                               F32      [96] 384
+  blk.25.ssm_norm.weight                           F32      [3072] 12,288
+  blk.25.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.26.attn_k.weight                             Q5_K     [3072, 1024] 2,162,688
+  blk.26.attn_norm.weight                          F32      [3072] 12,288
+  blk.26.attn_output.weight                        Q6_K     [3072, 3072] 7,741,440
+  blk.26.attn_q.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.26.attn_v.weight                             Q6_K     [3072, 1024] 2,580,480
+  blk.26.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.26.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.26.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.26.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.26.loop_beta.bias                            F32      [3072] 12,288
+  blk.26.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.26.loop_gamma.bias                           F32      [3072] 12,288
+  blk.26.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.26.loop_gate.bias                            F32      [3072] 12,288
+  blk.26.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.27.attn_norm.weight                          F32      [3072] 12,288
+  blk.27.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.27.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.27.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.27.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.27.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.27.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.27.loop_beta.bias                            F32      [3072] 12,288
+  blk.27.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.27.loop_gamma.bias                           F32      [3072] 12,288
+  blk.27.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.27.loop_gate.bias                            F32      [3072] 12,288
+  blk.27.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.28.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.28.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.28.attn_norm.weight                          F32      [3072] 12,288
+  blk.28.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.28.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.28.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.28.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.28.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.28.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.28.loop_beta.bias                            F32      [3072] 12,288
+  blk.28.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.28.loop_gamma.bias                           F32      [3072] 12,288
+  blk.28.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.28.loop_gate.bias                            F32      [3072] 12,288
+  blk.28.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.28.ssm_a                                     F32      [96] 384
+  blk.28.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.28.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.28.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.28.ssm_dt.bias                               F32      [96] 384
+  blk.28.ssm_norm.weight                           F32      [3072] 12,288
+  blk.28.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.29.attn_norm.weight                          F32      [3072] 12,288
+  blk.29.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.29.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.29.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.29.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.29.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.29.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.29.loop_beta.bias                            F32      [3072] 12,288
+  blk.29.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.29.loop_gamma.bias                           F32      [3072] 12,288
+  blk.29.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.29.loop_gate.bias                            F32      [3072] 12,288
+  blk.29.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.30.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.30.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.30.attn_norm.weight                          F32      [3072] 12,288
+  blk.30.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.30.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.30.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.30.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.30.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.30.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.30.loop_beta.bias                            F32      [3072] 12,288
+  blk.30.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.30.loop_gamma.bias                           F32      [3072] 12,288
+  blk.30.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.30.loop_gate.bias                            F32      [3072] 12,288
+  blk.30.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.30.ssm_a                                     F32      [96] 384
+  blk.30.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.30.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.30.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.30.ssm_dt.bias                               F32      [96] 384
+  blk.30.ssm_norm.weight                           F32      [3072] 12,288
+  blk.30.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.31.attn_norm.weight                          F32      [3072] 12,288
+  blk.31.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.31.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.31.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.31.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.31.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.31.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.31.loop_beta.bias                            F32      [3072] 12,288
+  blk.31.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.31.loop_gamma.bias                           F32      [3072] 12,288
+  blk.31.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.31.loop_gate.bias                            F32      [3072] 12,288
+  blk.31.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.32.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.32.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.32.attn_norm.weight                          F32      [3072] 12,288
+  blk.32.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.32.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.32.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.32.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.32.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.32.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.32.loop_beta.bias                            F32      [3072] 12,288
+  blk.32.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.32.loop_gamma.bias                           F32      [3072] 12,288
+  blk.32.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.32.loop_gate.bias                            F32      [3072] 12,288
+  blk.32.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.32.ssm_a                                     F32      [96] 384
+  blk.32.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.32.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.32.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.32.ssm_dt.bias                               F32      [96] 384
+  blk.32.ssm_norm.weight                           F32      [3072] 12,288
+  blk.32.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.33.attn_k.weight                             Q5_K     [3072, 1024] 2,162,688
+  blk.33.attn_norm.weight                          F32      [3072] 12,288
+  blk.33.attn_output.weight                        Q6_K     [3072, 3072] 7,741,440
+  blk.33.attn_q.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.33.attn_v.weight                             Q6_K     [3072, 1024] 2,580,480
+  blk.33.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.33.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.33.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.33.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.33.loop_beta.bias                            F32      [3072] 12,288
+  blk.33.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.33.loop_gamma.bias                           F32      [3072] 12,288
+  blk.33.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.33.loop_gate.bias                            F32      [3072] 12,288
+  blk.33.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.34.attn_norm.weight                          F32      [3072] 12,288
+  blk.34.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.34.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.34.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.34.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.34.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.34.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.34.loop_beta.bias                            F32      [3072] 12,288
+  blk.34.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.34.loop_gamma.bias                           F32      [3072] 12,288
+  blk.34.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.34.loop_gate.bias                            F32      [3072] 12,288
+  blk.34.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.35.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.35.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.35.attn_norm.weight                          F32      [3072] 12,288
+  blk.35.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.35.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.35.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.35.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.35.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.35.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.35.loop_beta.bias                            F32      [3072] 12,288
+  blk.35.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.35.loop_gamma.bias                           F32      [3072] 12,288
+  blk.35.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.35.loop_gate.bias                            F32      [3072] 12,288
+  blk.35.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.35.ssm_a                                     F32      [96] 384
+  blk.35.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.35.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.35.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.35.ssm_dt.bias                               F32      [96] 384
+  blk.35.ssm_norm.weight                           F32      [3072] 12,288
+  blk.35.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.36.attn_norm.weight                          F32      [3072] 12,288
+  blk.36.ffn_down.weight                           Q5_K     [12288, 3072] 25,952,256
+  blk.36.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.36.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.36.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.36.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.36.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.36.loop_beta.bias                            F32      [3072] 12,288
+  blk.36.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.36.loop_gamma.bias                           F32      [3072] 12,288
+  blk.36.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.36.loop_gate.bias                            F32      [3072] 12,288
+  blk.36.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.37.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.37.attn_k.weight                             Q5_K     [3072, 1536] 3,244,032
+  blk.37.attn_norm.weight                          F32      [3072] 12,288
+  blk.37.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.37.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.37.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.37.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.37.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.37.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.37.loop_beta.bias                            F32      [3072] 12,288
+  blk.37.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.37.loop_gamma.bias                           F32      [3072] 12,288
+  blk.37.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.37.loop_gate.bias                            F32      [3072] 12,288
+  blk.37.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.37.ssm_a                                     F32      [96] 384
+  blk.37.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.37.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.37.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.37.ssm_dt.bias                               F32      [96] 384
+  blk.37.ssm_norm.weight                           F32      [3072] 12,288
+  blk.37.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.38.attn_norm.weight                          F32      [3072] 12,288
+  blk.38.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.38.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.38.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.38.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.38.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.38.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.38.loop_beta.bias                            F32      [3072] 12,288
+  blk.38.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.38.loop_gamma.bias                           F32      [3072] 12,288
+  blk.38.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.38.loop_gate.bias                            F32      [3072] 12,288
+  blk.38.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.39.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.39.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.39.attn_norm.weight                          F32      [3072] 12,288
+  blk.39.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.39.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.39.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.39.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.39.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.39.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.39.loop_beta.bias                            F32      [3072] 12,288
+  blk.39.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.39.loop_gamma.bias                           F32      [3072] 12,288
+  blk.39.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.39.loop_gate.bias                            F32      [3072] 12,288
+  blk.39.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.39.ssm_a                                     F32      [96] 384
+  blk.39.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.39.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.39.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.39.ssm_dt.bias                               F32      [96] 384
+  blk.39.ssm_norm.weight                           F32      [3072] 12,288
+  blk.39.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.40.attn_norm.weight                          F32      [3072] 12,288
+  blk.40.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.40.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.40.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.40.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.40.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.40.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.40.loop_beta.bias                            F32      [3072] 12,288
+  blk.40.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.40.loop_gamma.bias                           F32      [3072] 12,288
+  blk.40.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.40.loop_gate.bias                            F32      [3072] 12,288
+  blk.40.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.41.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.41.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.41.attn_norm.weight                          F32      [3072] 12,288
+  blk.41.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.41.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.41.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.41.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.41.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.41.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.41.loop_beta.bias                            F32      [3072] 12,288
+  blk.41.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.41.loop_gamma.bias                           F32      [3072] 12,288
+  blk.41.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.41.loop_gate.bias                            F32      [3072] 12,288
+  blk.41.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.41.ssm_a                                     F32      [96] 384
+  blk.41.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.41.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.41.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.41.ssm_dt.bias                               F32      [96] 384
+  blk.41.ssm_norm.weight                           F32      [3072] 12,288
+  blk.41.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.42.attn_k.weight                             Q5_K     [3072, 1024] 2,162,688
+  blk.42.attn_norm.weight                          F32      [3072] 12,288
+  blk.42.attn_output.weight                        Q6_K     [3072, 3072] 7,741,440
+  blk.42.attn_q.weight                             Q5_K     [3072, 3072] 6,488,064
+  blk.42.attn_v.weight                             Q6_K     [3072, 1024] 2,580,480
+  blk.42.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.42.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.42.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.42.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.42.loop_beta.bias                            F32      [3072] 12,288
+  blk.42.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.42.loop_gamma.bias                           F32      [3072] 12,288
+  blk.42.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.42.loop_gate.bias                            F32      [3072] 12,288
+  blk.42.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.43.attn_norm.weight                          F32      [3072] 12,288
+  blk.43.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.43.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.43.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.43.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.43.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.43.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.43.loop_beta.bias                            F32      [3072] 12,288
+  blk.43.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.43.loop_gamma.bias                           F32      [3072] 12,288
+  blk.43.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.43.loop_gate.bias                            F32      [3072] 12,288
+  blk.43.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.44.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.44.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.44.attn_norm.weight                          F32      [3072] 12,288
+  blk.44.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.44.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.44.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.44.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.44.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.44.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.44.loop_beta.bias                            F32      [3072] 12,288
+  blk.44.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.44.loop_gamma.bias                           F32      [3072] 12,288
+  blk.44.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.44.loop_gate.bias                            F32      [3072] 12,288
+  blk.44.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.44.ssm_a                                     F32      [96] 384
+  blk.44.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.44.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.44.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.44.ssm_dt.bias                               F32      [96] 384
+  blk.44.ssm_norm.weight                           F32      [3072] 12,288
+  blk.44.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.45.attn_norm.weight                          F32      [3072] 12,288
+  blk.45.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.45.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.45.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.45.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.45.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.45.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.45.loop_beta.bias                            F32      [3072] 12,288
+  blk.45.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.45.loop_gamma.bias                           F32      [3072] 12,288
+  blk.45.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.45.loop_gate.bias                            F32      [3072] 12,288
+  blk.45.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.46.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.46.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.46.attn_norm.weight                          F32      [3072] 12,288
+  blk.46.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.46.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.46.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.46.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.46.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.46.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.46.loop_beta.bias                            F32      [3072] 12,288
+  blk.46.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.46.loop_gamma.bias                           F32      [3072] 12,288
+  blk.46.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.46.loop_gate.bias                            F32      [3072] 12,288
+  blk.46.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.46.ssm_a                                     F32      [96] 384
+  blk.46.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.46.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.46.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.46.ssm_dt.bias                               F32      [96] 384
+  blk.46.ssm_norm.weight                           F32      [3072] 12,288
+  blk.46.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.47.attn_norm.weight                          F32      [3072] 12,288
+  blk.47.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.47.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.47.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.47.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.47.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.47.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.47.loop_beta.bias                            F32      [3072] 12,288
+  blk.47.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.47.loop_gamma.bias                           F32      [3072] 12,288
+  blk.47.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.47.loop_gate.bias                            F32      [3072] 12,288
+  blk.47.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.48.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.48.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.48.attn_norm.weight                          F32      [3072] 12,288
+  blk.48.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.48.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.48.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.48.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.48.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.48.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.48.loop_beta.bias                            F32      [3072] 12,288
+  blk.48.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.48.loop_gamma.bias                           F32      [3072] 12,288
+  blk.48.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.48.loop_gate.bias                            F32      [3072] 12,288
+  blk.48.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.48.ssm_a                                     F32      [96] 384
+  blk.48.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.48.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.48.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.48.ssm_dt.bias                               F32      [96] 384
+  blk.48.ssm_norm.weight                           F32      [3072] 12,288
+  blk.48.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.49.attn_norm.weight                          F32      [3072] 12,288
+  blk.49.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.49.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.49.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.49.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.49.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.49.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.49.loop_beta.bias                            F32      [3072] 12,288
+  blk.49.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.49.loop_gamma.bias                           F32      [3072] 12,288
+  blk.49.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.49.loop_gate.bias                            F32      [3072] 12,288
+  blk.49.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.50.attn_gate.weight                          Q5_K     [3072, 3072] 6,488,064
+  blk.50.attn_k.weight                             Q4_K     [3072, 1536] 2,654,208
+  blk.50.attn_norm.weight                          F32      [3072] 12,288
+  blk.50.attn_q.weight                             Q5_K     [3072, 512] 1,081,344
+  blk.50.attn_v.weight                             Q4_K     [3072, 9216] 15,925,248
+  blk.50.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.50.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.50.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.50.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.50.loop_beta.bias                            F32      [3072] 12,288
+  blk.50.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.50.loop_gamma.bias                           F32      [3072] 12,288
+  blk.50.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.50.loop_gate.bias                            F32      [3072] 12,288
+  blk.50.loop_gate.weight                          Q6_K     [256, 3072] 645,120
+  blk.50.ssm_a                                     F32      [96] 384
+  blk.50.ssm_alpha.weight                          Q8_0     [3072, 96] 313,344
+  blk.50.ssm_beta.weight                           Q8_0     [3072, 288] 940,032
+  blk.50.ssm_conv1d.weight                         F32      [4, 11264] 180,224
+  blk.50.ssm_dt.bias                               F32      [96] 384
+  blk.50.ssm_norm.weight                           F32      [3072] 12,288
+  blk.50.ssm_out.weight                            Q5_K     [3072, 3072] 6,488,064
+  blk.51.attn_norm.weight                          F32      [3072] 12,288
+  blk.51.ffn_down.weight                           Q4_K     [12288, 3072] 21,233,664
+  blk.51.ffn_up.weight                             Q5_K     [3072, 12288] 25,952,256
+  blk.51.loop_adapter_down.weight                  Q6_K     [3072, 256] 645,120
+  blk.51.loop_adapter_gate.bias                    F32      [256] 1,024
+  blk.51.loop_adapter_gate.weight                  Q6_K     [256, 256] 53,760
+  blk.51.loop_adapter_up.weight                    Q6_K     [256, 3072] 645,120
+  blk.51.loop_beta.bias                            F32      [3072] 12,288
+  blk.51.loop_beta.weight                          Q6_K     [256, 3072] 645,120
+  blk.51.loop_gamma.bias                           F32      [3072] 12,288
+  blk.51.loop_gamma.weight                         Q6_K     [256, 3072] 645,120
+  blk.51.loop_gate.bias                            F32      [3072] 12,288
+  blk.51.loop_gate.weight                          Q6_K     [256, 3072] 645,120

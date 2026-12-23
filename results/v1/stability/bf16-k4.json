@@ -1,0 +1,236 @@
+[
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1613
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 585
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1241
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 547
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1430
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 380
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1022
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 520
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1173
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1234
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 676
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 403
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 405
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 611
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 435
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 534
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 534
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1196
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": true,
+"empty": false,
+"capped": false,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 727
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 956
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1403
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 805
+},
+{
+"loop": false,
+"empty": false,
+"capped": true,
+"n": 2048
+},
+{
+"loop": false,
+"empty": false,
+"capped": false,
+"n": 1348
+}
+]

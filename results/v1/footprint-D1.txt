@@ -1,0 +1,10 @@
+# D1.gguf: 2688315296 bytes; Apple M5 Pro, 23 Dec 2026, fork c7a200958
+loops 1, context 8192: GPU 2.98 GB = model 2340 + KV 192 + state 20 + compute 288 MiB
+loops 1, context 32768: GPU 3.61 GB = model 2340 + KV 768 + state 20 + compute 312 MiB
+loops 2, context 8192: GPU 3.09 GB = model 2340 + KV 288 + state 30 + compute 288 MiB
+loops 2, context 32768: GPU 4.02 GB = model 2340 + KV 1152 + state 30 + compute 312 MiB
+loops 4, context 8192: GPU 3.31 GB = model 2340 + KV 480 + state 49 + compute 288 MiB
+loops 4, context 32768: GPU 4.85 GB = model 2340 + KV 1920 + state 49 + compute 312 MiB
+loops 1: 1176 prompt tokens at 1286.02 tok/s, 255 new tokens at 80.52 tok/s
+loops 2: 1176 prompt tokens at 867.78 tok/s, 255 new tokens at 46.86 tok/s
+loops 4: 1176 prompt tokens at 470.20 tok/s, 255 new tokens at 28.72 tok/s
