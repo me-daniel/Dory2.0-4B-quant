@@ -2,7 +2,7 @@
 
     python -I scripts/mset.py M-sel|M-test|MT-sel|MT-test|M-test2|MT-test2  -> data/SET.txt, .ids.npy, .spans.npy, results/mset-SET.md
 
-Registered 22 Dec 2026, before any quant of ours exists. Replies are written at
+Fixed on 22 Dec 2026, before the first quant was built. Replies are written at
 2 loops, the count NVIDIA recommends as default. Each set is split by prompt into -sel (even picks, used to choose files)
 and -test (odd picks, used only for claims). M is rendered with enable_thinking=True (the
 model's default); MT with enable_thinking=False , so

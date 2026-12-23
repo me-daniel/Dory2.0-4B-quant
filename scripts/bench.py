@@ -1,14 +1,14 @@
-"""Task benchmarks through llama-server, greedy, one file at a time: GSM8K, BFCL v3 simple, JSON schema.
-2 loops are set explicitly; `compare` pairs two files item by item.
+"""Task benchmarks through llama-server, greedy, one file at a time: GSM8K, BFCL v3 simple, multiple and parallel, JSON schema.
+2 loops unless --loops says otherwise; `compare` pairs two files item by item.
 
-    python -I scripts/bench.py TASK NAME FILE.gguf [--n N] [--think on|off] [--np 8]
+    python -I scripts/bench.py TASK NAME FILE.gguf [--n N] [--think on|off] [--np 8] [--loops K]
         -> results/bench/TASK-think{on,off}-NAME.jsonl (one line per item; reruns skip finished items)
     python -I scripts/bench.py compare CAND BASE     paired counts and exact McNemar p per task
 
 Data (pinned, read as data only, scratch/dl/bench): openai/gsm8k rev 740312a (main test, 1,319 items), gorilla-llm/Berkeley-Function-Calling-Leaderboard rev 61fc060 (BFCL_v3_simple, 400 items, and
 its possible answers), JSONSchemaBench Github_medium (60 valid schemas under 4,000 characters, numpy default_rng(4)
 draw). --n takes the first N items. bfclm and bfclp are BFCL_v3_multiple (2-4 functions offered, one call expected) and BFCL_v3_parallel
-(2-8 calls expected), 100 items each, drawn once with default_rng(23) and frozen in data/bfcl-pick.json.
+(2-8 calls expected), 100 items each, drawn once with default_rng(23) and frozen in data/bfcl-pick.json (their ids under "multiple" and "parallel"; not included).
 Settings: chat template via --jinja, thinking per request (chat_template_kwargs enable_thinking), temperature 0,
 seed 0, max tokens 1,024 (gsm8k) or 512 (bfcl) with thinking off, 4,096 with it on.
 Grading:
@@ -196,7 +196,10 @@ def main():
     ap.add_argument("--n", type=int)
     ap.add_argument("--think", default="off")
     ap.add_argument("--np", type=int, default=8)
+    ap.add_argument("--loops", type=int, default=2, help="results of other counts than 2 are named NAME-kK")
     a = ap.parse_args()
+    if a.loops != 2:
+        a.name += f"-k{a.loops}"
     think = a.think == "on"
     maxtok = 4096 if think else (512 if a.task == "bfcl" else 1024)
     items = load(a.task)[: a.n]
@@ -210,7 +213,7 @@ def main():
     ctx = a.np * (maxtok + 2048)
     log = open(ROOT / f"logs/bench-server-{a.name}.log", "w")
     srv = subprocess.Popen([str(BIN / "llama-server"), "-m", a.file, "-ngl", "99", "-c", str(ctx), "-np", str(a.np),
-                            "--override-kv", "dory2.num_loops=int:2", "--jinja", "--port", str(PORT), "--seed", "0"], stdout=log, stderr=subprocess.STDOUT)
+                            "--override-kv", f"dory2.num_loops=int:{a.loops}", "--jinja", "--port", str(PORT), "--seed", "0"], stdout=log, stderr=subprocess.STDOUT)
     try:
         for _ in range(300):
             try:
@@ -226,16 +229,19 @@ def main():
             body = json.dumps(request(a.task, item, think, maxtok)).encode()
             req = urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", body,
                                          {"Content-Type": "application/json"})
+            t1 = time.time()
             r = json.load(urllib.request.urlopen(req, timeout=3600))
             ch = r["choices"][0]
             return {"id": item["id"], "correct": grade(a.task, item, ch["message"]), "finish": ch.get("finish_reason"),
-                    "tokens": r.get("usage", {}).get("completion_tokens", 0), "content": ch["message"].get("content"),
+                    "tokens": r.get("usage", {}).get("completion_tokens", 0),
+                    "seconds": round(time.time() - t1, 2), "content": ch["message"].get("content"),
                     "tool_calls": ch["message"].get("tool_calls")}
 
         with open(out, "a") as f, ThreadPoolExecutor(a.np) as ex:
             for res in ex.map(one, todo):
                 ntok += res["tokens"]
                 f.write(json.dumps(res, ensure_ascii=False) + "\n")
+                f.flush()
         dt = time.time() - t0
     finally:
         srv.terminate()
