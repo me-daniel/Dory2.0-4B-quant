@@ -9,6 +9,7 @@ Data (pinned, read as data only, scratch/dl/bench): openai/gsm8k rev 740312a (ma
 its possible answers), JSONSchemaBench Github_medium (60 valid schemas under 4,000 characters, numpy default_rng(4)
 draw). --n takes the first N items. bfclm and bfclp are BFCL_v3_multiple (2-4 functions offered, one call expected) and BFCL_v3_parallel
 (2-8 calls expected), 100 items each, drawn once with default_rng(23) and frozen in data/bfcl-pick.json (their ids under "multiple" and "parallel"; not included).
+bfcl2, bfclm2 and bfclp2 are the items not in bfcl --n 200, bfclm and bfclp.
 Settings: chat template via --jinja, thinking per request (chat_template_kwargs enable_thinking), temperature 0,
 seed 0, max tokens 1,024 (gsm8k) or 512 (bfcl) with thinking off, 4,096 with it on.
 Grading:
@@ -32,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "scratch/dl/bench"
-BIN = ROOT / "vendor/llama.cpp/build/bin"
+BIN = Path(__import__("os").environ.get("BENCH_BIN", ROOT / "vendor/llama.cpp/build/bin"))
 PORT = int(__import__("os").environ.get("BENCH_PORT", 8099))
 
 
@@ -43,11 +44,13 @@ def load(task):
         return [{"id": i, "q": r["question"], "gold": r["answer"].split("####")[-1].strip().replace(",", "")}
                 for i, r in enumerate(rows)]
     if task.startswith("bfcl"):
-        B, k = D / "Berkeley-Function-Calling-Leaderboard", {"bfcl": "simple", "bfclm": "multiple", "bfclp": "parallel"}[task]
+        B, k = D / "Berkeley-Function-Calling-Leaderboard", {"": "simple", "m": "multiple", "p": "parallel"}[task[4:].rstrip("2")]
         gt = {json.loads(x)["id"]: json.loads(x)["ground_truth"] for x in open(B / f"possible_answer/BFCL_v3_{k}.json")}
         rows = [json.loads(x) | {"gt": gt[json.loads(x)["id"]]} for x in open(B / f"BFCL_v3_{k}.json")]
-        pick = None if k == "simple" else set(json.load(open(ROOT / "data/bfcl-pick.json"))[k])
-        return [x for x in rows if pick is None or x["id"] in pick]
+        if k == "simple":
+            return rows[200:] if task.endswith("2") else rows
+        pick = set(json.load(open(ROOT / "data/bfcl-pick.json"))[k])
+        return [x for x in rows if (x["id"] in pick) != task.endswith("2")]
     if task == "json":
         import jsonschema
         import numpy as np
@@ -64,6 +67,8 @@ def load(task):
             js.append(r)
         pick = sorted(np.random.default_rng(4).choice(len(js), 60, replace=False).tolist())
         return [{"id": js[i]["unique_id"], "schema": js[i]["json_schema"]} for i in pick]
+    if task == "ifeval":  # 200 prompts and Google's checker (scratch/dl/bench/gr, Apache-2.0)
+        return [json.loads(x) | {"id": json.loads(x)["key"]} for x in open(D / "ifeval-200.jsonl")]
     sys.exit(f"unknown task {task}")
 
 
@@ -91,6 +96,8 @@ def request(task, item, think, maxtok):
         msgs = [{"role": "user", "content": item["q"] + "\n\nSolve it step by step, then give the final number on the "
                  "last line as 'Answer: <number>'."}]
         extra = {}
+    elif task == "ifeval":
+        msgs, extra = [{"role": "user", "content": item["prompt"]}], {}
     elif task == "json":
         msgs, extra = [{"role": "user", "content": "Reply with one JSON object that is valid under this JSON Schema, and "
                         "nothing else.\n\n" + item["schema"]}], {}
@@ -98,7 +105,7 @@ def request(task, item, think, maxtok):
         msgs = item["question"][0]
         extra = {"tools": [{"type": "function", "function": {**f, "parameters": schema(f["parameters"])}}
                            for f in item["function"]]}
-        if task == "bfclp":
+        if task.startswith("bfclp"):
             extra["parallel_tool_calls"] = True
     return {"messages": msgs, "temperature": 0, "seed": 0, "max_tokens": maxtok,
             "chat_template_kwargs": {"enable_thinking": think}, **extra}
@@ -136,6 +143,13 @@ def grade(task, item, msg):
             return abs(float(nums[-1].replace(",", "").rstrip(".")) - float(item["gold"])) < 1e-6
         except ValueError:
             return False
+    if task == "ifeval":  # strict: every instruction of the prompt followed
+        sys.path[:0] = [str(D / "gr")] if str(D / "gr") not in sys.path else []
+        import langdetect
+        from instruction_following_eval import evaluation_lib as ife
+        langdetect.DetectorFactory.seed = 0
+        x = ife.InputExample(key=item["key"], instruction_id_list=item["instruction_id_list"], prompt=item["prompt"], kwargs=item["kwargs"])
+        return ife.test_instruction_following_strict(x, {item["prompt"]: text}).follow_all_instructions
     if task == "json":
         import jsonschema
         t = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text.strip())
@@ -197,12 +211,30 @@ def main():
     ap.add_argument("--think", default="off")
     ap.add_argument("--np", type=int, default=8)
     ap.add_argument("--loops", type=int, default=2, help="results of other counts than 2 are named NAME-kK")
+    ap.add_argument("--last-loop", action="store_true", help="keep only the last loop's KV cache; results are named NAME-ll")
+    ap.add_argument("--cap", type=int, help="other reply limit than the task's; results are named NAME-capN")
+    ap.add_argument("--redo-cut", action="store_true", help="only the items NAME's own earlier run cut at its limit (needs --cap)")
+    ap.add_argument("--start", type=int, default=0, help="first item, so --start 200 --n 400 runs items 200-399; results are named NAME-fromSTART")
     a = ap.parse_args()
+    first = ROOT / f"results/bench/{a.task}-think{a.think}-{a.name}.jsonl"
+    if a.cap:
+        a.name += f"-cap{a.cap}"
+    if a.start:
+        a.name += f"-from{a.start}"
     if a.loops != 2:
         a.name += f"-k{a.loops}"
+    kv = f"dory2.num_loops=int:{a.loops}"
+    if a.last_loop:
+        a.name += "-ll"
+        kv += ",dory2.recurrent_kv_cache_mode=str:last_loop"
     think = a.think == "on"
-    maxtok = 4096 if think else (512 if a.task == "bfcl" else 1024)
-    items = load(a.task)[: a.n]
+    maxtok = 4096 if think else {"bfcl": 512, "bfcl2": 512, "ifeval": 2048}.get(a.task, 1024)
+    maxtok = a.cap or maxtok
+    items = load(a.task)[a.start : a.n]
+    if a.redo_cut:
+        assert a.cap, "--redo-cut needs --cap"
+        cut = {r["id"] for r in map(json.loads, open(first)) if r["finish"] == "length"}
+        items = [x for x in items if x["id"] in cut]
     out = ROOT / f"results/bench/{a.task}-think{a.think}-{a.name}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {json.loads(x)["id"] for x in open(out)} if out.exists() else set()
@@ -213,7 +245,7 @@ def main():
     ctx = a.np * (maxtok + 2048)
     log = open(ROOT / f"logs/bench-server-{a.name}.log", "w")
     srv = subprocess.Popen([str(BIN / "llama-server"), "-m", a.file, "-ngl", "99", "-c", str(ctx), "-np", str(a.np),
-                            "--override-kv", f"dory2.num_loops=int:{a.loops}", "--jinja", "--port", str(PORT), "--seed", "0"], stdout=log, stderr=subprocess.STDOUT)
+                            "--override-kv", kv, "--jinja", "--port", str(PORT), "--seed", "0"], stdout=log, stderr=subprocess.STDOUT)
     try:
         for _ in range(300):
             try:
@@ -232,9 +264,10 @@ def main():
             t1 = time.time()
             r = json.load(urllib.request.urlopen(req, timeout=3600))
             ch = r["choices"][0]
-            return {"id": item["id"], "correct": grade(a.task, item, ch["message"]), "finish": ch.get("finish_reason"),
+            return {"id": item["id"], "correct": ch.get("finish_reason") != "length" and grade(a.task, item, ch["message"]), "finish": ch.get("finish_reason"),
                     "tokens": r.get("usage", {}).get("completion_tokens", 0),
                     "seconds": round(time.time() - t1, 2), "content": ch["message"].get("content"),
+                    "reasoning": ch["message"].get("reasoning_content"),
                     "tool_calls": ch["message"].get("tool_calls")}
 
         with open(out, "a") as f, ThreadPoolExecutor(a.np) as ex:
